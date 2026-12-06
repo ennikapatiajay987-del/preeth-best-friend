@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Best Friend</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+<style>
+:root{--bg:#000;--card:#121212;--ink:#fff4cf;--mute:#c9b26a;--accent:#FFC107;--accent2:#FFA000;--line:#3a2e0a;--hbg:rgba(0,0,0,.85);--inbg:#0d0d0d;--on:#1a1000}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+#scene svg{width:100%;height:100%;display:block}
+body>header,body>.row,body>#log,body>form{position:relative;z-index:1}
+.tw{animation:twinkle 3.5s ease-in-out infinite}@keyframes twinkle{50%{opacity:.15}}
+.fly{animation:fly 20s linear infinite}@keyframes fly{from{transform:translateX(-70px)}to{transform:translateX(470px)}}
+.drift{animation:drift 90s linear infinite}@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(540px)}}
+.fall{animation:fall 12s linear infinite}@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(860px) rotate(240deg)}}
+.rise{animation:rise 9s linear infinite}@keyframes rise{from{transform:translateY(40px);opacity:.9}to{transform:translateY(-700px);opacity:0}}
+.rays{animation:spin 60s linear infinite}
+.wave{animation:wave 7s ease-in-out infinite alternate}@keyframes wave{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.tw,.fly,.drift,.fall,.rise,.rays,.wave{animation:none}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22220%22%20height=%22220%22%20viewBox=%220%200%20220%20220%22%3E%3Cg%20opacity=%220.07%22%3E%3Cg%20transform=%22translate%2820%2020%29%20scale%280.8%29%22%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%280%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2815%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2830%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2845%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2860%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2875%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2890%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28105%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28120%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28135%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28150%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28165%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28180%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28195%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28210%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28225%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28240%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28255%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28270%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28285%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28300%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28315%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28330%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28345%2050%2050%29%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%2222%22%20fill=%22%234E2C0B%22/%3E%3Ccircle%20cx=%2257.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2253.50000536217637%22%20cy=%2256.06217473063394%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2246.50001072436095%22%20cy=%2256.062184018191104%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2243.00000000002464%22%20cy=%2250.00001857512856%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2246.49997855131096%22%20cy=%2243.93783455696591%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2253.499973189077096%22%20cy=%2243.93780669429442%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2263.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2260.517224982199295%22%20cy=%2257.64120269812305%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.01723405018415%22%20cy=%2262.363730447807455%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.98279875809892%22%20cy=%2262.3637411078552%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2239.48279529445522%22%20cy=%2257.64123060649702%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2237.00000000004577%22%20cy=%2250.00003449666731%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2239.48275474122024%22%20cy=%2242.358825210304715%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.98273314156106%22%20cy=%2237.63628021232735%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.017168433589724%22%20cy=%2237.636248232184116%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2260.5171844288162%22%20cy=%2242.358741485182826%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2268.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2266.21744258285528%22%20cy=%2257.80990115633945%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2261.22282710313419%22%20cy=%2264.07295817563445%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.00539676852148%22%20cy=%2267.5486978641356%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.99464979853816%22%20cy=%2267.5487084927538%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2238.777210240763495%22%20cy=%2264.07298795636436%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2233.78257814147581%22%20cy=%2257.80994419075206%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2232.00000000006337%22%20cy=%2250.00004776461628%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2233.78253669292782%22%20cy=%2242.19014187812816%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2238.777135553047145%22%20cy=%2235.92707160519454%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.99455666444709%22%20cy=%2232.45131276460616%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.00530363437401%22%20cy=%2232.45128087875157%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2261.222752415259784%22%20cy=%2235.92698226300483%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2266.2174011340789%22%20cy=%2242.190012774890306%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3C/g%3E%3C/g%3E%3Cg%20opacity=%220.05%22%3E%3Cg%20transform=%22translate%28125%20120%29%20scale%280.7%29%22%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%280%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2815%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2830%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2845%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2860%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%2875%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%2890%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28105%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28120%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28135%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28150%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28165%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28180%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28195%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28210%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28225%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28240%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28255%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28270%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28285%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28300%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28315%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFC107%22%20transform=%22rotate%28330%2050%2050%29%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2220%22%20rx=%228%22%20ry=%2219%22%20fill=%22%23FFA000%22%20transform=%22rotate%28345%2050%2050%29%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%2222%22%20fill=%22%234E2C0B%22/%3E%3Ccircle%20cx=%2257.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2253.50000536217637%22%20cy=%2256.06217473063394%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2246.50001072436095%22%20cy=%2256.062184018191104%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2243.00000000002464%22%20cy=%2250.00001857512856%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2246.49997855131096%22%20cy=%2243.93783455696591%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2253.499973189077096%22%20cy=%2243.93780669429442%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2263.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2260.517224982199295%22%20cy=%2257.64120269812305%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.01723405018415%22%20cy=%2262.363730447807455%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.98279875809892%22%20cy=%2262.3637411078552%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2239.48279529445522%22%20cy=%2257.64123060649702%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2237.00000000004577%22%20cy=%2250.00003449666731%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2239.48275474122024%22%20cy=%2242.358825210304715%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.98273314156106%22%20cy=%2237.63628021232735%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.017168433589724%22%20cy=%2237.636248232184116%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2260.5171844288162%22%20cy=%2242.358741485182826%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2268.0%22%20cy=%2250.0%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2266.21744258285528%22%20cy=%2257.80990115633945%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2261.22282710313419%22%20cy=%2264.07295817563445%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.00539676852148%22%20cy=%2267.5486978641356%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.99464979853816%22%20cy=%2267.5487084927538%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2238.777210240763495%22%20cy=%2264.07298795636436%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2233.78257814147581%22%20cy=%2257.80994419075206%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2232.00000000006337%22%20cy=%2250.00004776461628%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2233.78253669292782%22%20cy=%2242.19014187812816%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2238.777135553047145%22%20cy=%2235.92707160519454%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2245.99455666444709%22%20cy=%2232.45131276460616%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2254.00530363437401%22%20cy=%2232.45128087875157%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2261.222752415259784%22%20cy=%2235.92698226300483%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3Ccircle%20cx=%2266.2174011340789%22%20cy=%2242.190012774890306%22%20r=%221.6%22%20fill=%22%232b1706%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:background-color .6s}
+header{text-align:center;padding:14px 16px 8px;border-bottom:1px solid var(--line);background:var(--hbg)}
+header h1{margin:0;font-size:1.3rem;color:var(--accent);letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px;text-shadow:0 0 14px rgba(255,193,7,.3)}
+.sun{animation:spin 30s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
+header p{margin:3px 0 0;font-size:.85rem;color:var(--mute)}
+.row{display:flex;justify-content:center;gap:18px}
+.row button{background:none;color:var(--mute);border:0;font-size:.85rem;padding:6px 0 0;cursor:pointer;font-weight:normal}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;font-size:1rem}
+.bot{background:var(--card);border:1px solid var(--accent2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 0 12px rgba(255,160,0,.1)}
+.me{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);font-weight:bold;align-self:flex-end;border-bottom-right-radius:4px}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--hbg)}
+textarea{font:inherit;color:var(--ink);background:var(--inbg);border:1px solid var(--accent2);border-radius:20px;padding:10px 14px;flex:1;min-width:0;outline:none;resize:none;height:44px;max-height:120px}
+textarea::placeholder{color:var(--mute);opacity:.7}
+textarea:focus{box-shadow:0 0 0 2px var(--accent)}
+button{font:inherit;border:0;border-radius:20px;background:var(--accent);color:var(--on);font-weight:bold;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.5}
+.icon{background:var(--inbg);border:1px solid var(--accent2);color:var(--accent);padding:0 12px;font-size:1.2rem}
+#games{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:5;padding:16px}
+#games.open{display:flex}
+#gp{background:var(--card);color:var(--ink);border:1px solid var(--accent2);border-radius:20px;padding:16px;width:100%;max-width:360px;max-height:92vh;overflow:auto;text-align:center}
+#gp h2{margin:0 0 12px;color:var(--accent);font-size:1.15rem}
+.gb{display:block;width:100%;padding:12px;margin:8px 0}
+.gb.ghost{background:transparent;border:1px solid var(--accent2);color:var(--accent)}
+.grid{display:grid;gap:8px;margin:0 auto 8px;max-width:300px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cell{aspect-ratio:1;font-size:1.7rem;padding:0;border-radius:14px;background:var(--inbg);border:1px solid var(--accent2);color:var(--ink);font-weight:normal}
+.cell.ok{background:var(--accent2)}
+</style>
+</head>
+<body>
+<header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="34" height="34" class="sun" aria-hidden="true"><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(0 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(15 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(30 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(45 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(60 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(75 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(90 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(105 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(120 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(135 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(150 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(165 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(180 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(195 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(210 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(225 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(240 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(255 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(270 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(285 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(300 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(315 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(330 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(345 50 50)"/><circle cx="50" cy="50" r="22" fill="#4E2C0B"/><circle cx="57.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="53.50000536217637" cy="56.06217473063394" r="1.6" fill="#2b1706"/><circle cx="46.50001072436095" cy="56.062184018191104" r="1.6" fill="#2b1706"/><circle cx="43.00000000002464" cy="50.00001857512856" r="1.6" fill="#2b1706"/><circle cx="46.49997855131096" cy="43.93783455696591" r="1.6" fill="#2b1706"/><circle cx="53.499973189077096" cy="43.93780669429442" r="1.6" fill="#2b1706"/><circle cx="63.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="60.517224982199295" cy="57.64120269812305" r="1.6" fill="#2b1706"/><circle cx="54.01723405018415" cy="62.363730447807455" r="1.6" fill="#2b1706"/><circle cx="45.98279875809892" cy="62.3637411078552" r="1.6" fill="#2b1706"/><circle cx="39.48279529445522" cy="57.64123060649702" r="1.6" fill="#2b1706"/><circle cx="37.00000000004577" cy="50.00003449666731" r="1.6" fill="#2b1706"/><circle cx="39.48275474122024" cy="42.358825210304715" r="1.6" fill="#2b1706"/><circle cx="45.98273314156106" cy="37.63628021232735" r="1.6" fill="#2b1706"/><circle cx="54.017168433589724" cy="37.636248232184116" r="1.6" fill="#2b1706"/><circle cx="60.5171844288162" cy="42.358741485182826" r="1.6" fill="#2b1706"/><circle cx="68.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="66.21744258285528" cy="57.80990115633945" r="1.6" fill="#2b1706"/><circle cx="61.22282710313419" cy="64.07295817563445" r="1.6" fill="#2b1706"/><circle cx="54.00539676852148" cy="67.5486978641356" r="1.6" fill="#2b1706"/><circle cx="45.99464979853816" cy="67.5487084927538" r="1.6" fill="#2b1706"/><circle cx="38.777210240763495" cy="64.07298795636436" r="1.6" fill="#2b1706"/><circle cx="33.78257814147581" cy="57.80994419075206" r="1.6" fill="#2b1706"/><circle cx="32.00000000006337" cy="50.00004776461628" r="1.6" fill="#2b1706"/><circle cx="33.78253669292782" cy="42.19014187812816" r="1.6" fill="#2b1706"/><circle cx="38.777135553047145" cy="35.92707160519454" r="1.6" fill="#2b1706"/><circle cx="45.99455666444709" cy="32.45131276460616" r="1.6" fill="#2b1706"/><circle cx="54.00530363437401" cy="32.45128087875157" r="1.6" fill="#2b1706"/><circle cx="61.222752415259784" cy="35.92698226300483" r="1.6" fill="#2b1706"/><circle cx="66.2174011340789" cy="42.190012774890306" r="1.6" fill="#2b1706"/></svg> Your Best Friend <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="34" height="34" class="sun" aria-hidden="true"><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(0 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(15 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(30 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(45 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(60 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(75 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(90 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(105 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(120 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(135 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(150 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(165 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(180 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(195 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(210 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(225 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(240 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(255 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(270 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(285 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(300 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(315 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFC107" transform="rotate(330 50 50)"/><ellipse cx="50" cy="20" rx="8" ry="19" fill="#FFA000" transform="rotate(345 50 50)"/><circle cx="50" cy="50" r="22" fill="#4E2C0B"/><circle cx="57.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="53.50000536217637" cy="56.06217473063394" r="1.6" fill="#2b1706"/><circle cx="46.50001072436095" cy="56.062184018191104" r="1.6" fill="#2b1706"/><circle cx="43.00000000002464" cy="50.00001857512856" r="1.6" fill="#2b1706"/><circle cx="46.49997855131096" cy="43.93783455696591" r="1.6" fill="#2b1706"/><circle cx="53.499973189077096" cy="43.93780669429442" r="1.6" fill="#2b1706"/><circle cx="63.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="60.517224982199295" cy="57.64120269812305" r="1.6" fill="#2b1706"/><circle cx="54.01723405018415" cy="62.363730447807455" r="1.6" fill="#2b1706"/><circle cx="45.98279875809892" cy="62.3637411078552" r="1.6" fill="#2b1706"/><circle cx="39.48279529445522" cy="57.64123060649702" r="1.6" fill="#2b1706"/><circle cx="37.00000000004577" cy="50.00003449666731" r="1.6" fill="#2b1706"/><circle cx="39.48275474122024" cy="42.358825210304715" r="1.6" fill="#2b1706"/><circle cx="45.98273314156106" cy="37.63628021232735" r="1.6" fill="#2b1706"/><circle cx="54.017168433589724" cy="37.636248232184116" r="1.6" fill="#2b1706"/><circle cx="60.5171844288162" cy="42.358741485182826" r="1.6" fill="#2b1706"/><circle cx="68.0" cy="50.0" r="1.6" fill="#2b1706"/><circle cx="66.21744258285528" cy="57.80990115633945" r="1.6" fill="#2b1706"/><circle cx="61.22282710313419" cy="64.07295817563445" r="1.6" fill="#2b1706"/><circle cx="54.00539676852148" cy="67.5486978641356" r="1.6" fill="#2b1706"/><circle cx="45.99464979853816" cy="67.5487084927538" r="1.6" fill="#2b1706"/><circle cx="38.777210240763495" cy="64.07298795636436" r="1.6" fill="#2b1706"/><circle cx="33.78257814147581" cy="57.80994419075206" r="1.6" fill="#2b1706"/><circle cx="32.00000000006337" cy="50.00004776461628" r="1.6" fill="#2b1706"/><circle cx="33.78253669292782" cy="42.19014187812816" r="1.6" fill="#2b1706"/><circle cx="38.777135553047145" cy="35.92707160519454" r="1.6" fill="#2b1706"/><circle cx="45.99455666444709" cy="32.45131276460616" r="1.6" fill="#2b1706"/><circle cx="54.00530363437401" cy="32.45128087875157" r="1.6" fill="#2b1706"/><circle cx="61.222752415259784" cy="35.92698226300483" r="1.6" fill="#2b1706"/><circle cx="66.2174011340789" cy="42.190012774890306" r="1.6" fill="#2b1706"/></svg></h1><p>A gentle place, made for you by someone who believes in you</p></header>
+<div class="row" style="background:var(--hbg);padding-bottom:6px;border-bottom:1px solid var(--line)"><button id="gm" type="button">🎮 Games</button><button id="spk" type="button"></button></div>
+<div id="scene" aria-hidden="true"></div>
+<div id="log" aria-live="polite"></div>
+<form id="f"><button id="mic" class="icon" type="button" title="Speak">🎤</button><textarea id="t" placeholder="Type or say “chotu” to wake me up 🌻" rows="1"></textarea><button id="b" type="submit">Send</button></form>
+<div id="games"><div id="gp"></div></div>
+<script>
+var log=document.getElementById('log'),t=document.getElementById('t'),b=document.getElementById('b'),f=document.getElementById('f');
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var convo=[],notes=store('bf_notes')||'',busy=false,awake=false,count=0;
+try{convo=JSON.parse(store('bf_hist')||'[]')}catch(e){convo=[]}
+var READY='Tell me what’s on your heart…';
+var QUOTES=['Preetha, your big caring heart is your superpower. The world is softer because of you. 🌻','You are braver than you feel, Queen. Your dreams are waiting for you, keep going. 💛','Feeling deeply is not weakness, Preetha. It is the reason you love so beautifully. ✨','You give so much care to everyone. Today, you deserve the same care too. 🌻'];
+function localQuote(){return QUOTES[Math.floor(Math.random()*QUOTES.length)]+'\nHow are you feeling today?'}
+function rnd(a,b){return a+Math.random()*(b-a)}
+
+function add(who,text){var d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+async function api(payload){
+  var r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!r.ok){var er=new Error('bad');er.status=r.status;throw er}
+  return (await r.json()).text;
+}
+async function updateNotes(){
+  try{var n=await api({mode:'notes',messages:convo.slice(-12),notes:notes});notes=n.slice(0,1200);store('bf_notes',notes)}catch(e){}
+}
+async function wake(){
+  awake=true;t.placeholder=READY;
+  var bub=add('bot','🌻 …'),q=null;
+  var lw=Number(store('bf_lastwake')||0);
+  if(Date.now()-lw>1800000){try{q=await api({mode:'quote',messages:[{role:'user',content:'chotu'}],notes:notes});q=clean(q);store('bf_lastwake',String(Date.now()))}catch(e){q=null}}
+  if(!q)q=localQuote();
+  bub.textContent=q;say(q);
+}
+function clean(text){
+    return text.replace(/\[\[theme:\w+\]\]/g,'').trim();
+}
+async function send(e){
+  e.preventDefault();var v=t.value.trim();if(!v||busy)return;
+  add('me',v);t.value='';
+  if(!awake){
+    if(!/chotu/i.test(v)){add('bot','Shhh, Chotu is sleeping 😴 Type or say “chotu” to wake me up 🌻');return}
+    busy=true;await wake();busy=false;
+    if(v.replace(/chotu/ig,'').replace(/[^a-z0-9]/ig,'').length<3)return;
+  }
+  if(/\b(games?|play|bored|boring)\b/i.test(v)&&v.length<60){add('bot','Yesss, let’s play! 🎮 Pick a game, Queen. I am not going to go easy on you 😜');openGames();return}
+    convo.push({role:'user',content:v});count++;
+  busy=true;b.disabled=true;var bub=add('bot','…');
+  try{
+    var text=clean(await api({messages:convo,notes:notes}));
+    bub.textContent=text;say(text);convo.push({role:'assistant',content:text});
+    store('bf_hist',JSON.stringify(convo.slice(-40)));
+    if(count%6===0)updateNotes();
+  }catch(err){
+    bub.textContent=err.status===429?'Chotu needs a tiny nap, Queen 😴 Too many chats for now. Try again in a minute 💗':'Sorry Preetha, en words ellam miss aayiduchu for a moment. Try again please 💗';convo.pop();
+  }
+  busy=false;b.disabled=false;t.focus();
+}
+/* voice */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('mic'),spk=document.getElementById('spk'),speak=store('bf_speak')==='1',rec=null,listening=false;
+function setSpk(){spk.textContent=speak?'🔊 Voice replies: on':'🔈 Voice replies: off'}
+setSpk();
+spk.onclick=function(){speak=!speak;store('bf_speak',speak?'1':'0');setSpk();if(!speak&&window.speechSynthesis)speechSynthesis.cancel()};
+function say(text){if(!speak||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,''));u.lang='en-IN';u.rate=0.95;speechSynthesis.speak(u)}
+if(!SR){mic.style.display='none'}else{
+  mic.onclick=function(){
+    if(listening){rec.stop();return}
+    rec=new SR();rec.lang='en-IN';rec.interimResults=false;
+    rec.onstart=function(){listening=true;mic.textContent='⏹️';t.placeholder='Listening…'};
+    rec.onend=function(){listening=false;mic.textContent='🎤';t.placeholder=awake?READY:'Type or say “chotu” to wake me up 🌻'};
+    rec.onresult=function(e){t.value=e.results[0][0].transcript;f.requestSubmit()};
+    rec.onerror=function(){};
+    rec.start();
+  };
+}
+/* games */
+var G=document.getElementById('games'),GP=document.getElementById('gp'),act=null;
+function openGames(){G.classList.add('open');menu()}
+function closeGames(){G.classList.remove('open')}
+document.getElementById('gm').onclick=openGames;
+G.addEventListener('click',function(e){if(e.target===G)closeGames()});
+function setGame(html,fn){GP.innerHTML=html;act=fn}
+function chatNote(x){add('bot',x)}
+GP.onclick=function(e){var bt=e.target.closest('button');if(!bt)return;var d=bt.dataset;
+  if(d.g==='close'){closeGames();return}if(d.g==='menu'){menu();return}
+  if(d.g){d.g==='ttt'?ttt():d.g==='mem'?mem():rps();return}
+  if(act)act(d)};
+function menu(){setGame('<h2>🎮 Let’s play, Preetha!</h2><button class="gb" data-g="ttt">❌⭕ Tic-Tac-Toe</button><button class="gb" data-g="mem">🧠 Memory Match</button><button class="gb" data-g="rps">✊✋✌️ Rock Paper Scissors</button><button class="gb ghost" data-g="close">Close</button>',null)}
+var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function win(s){for(var i=0;i<8;i++){var l=L[i];if(s[l[0]]&&s[l[0]]===s[l[1]]&&s[l[0]]===s[l[2]])return s[l[0]]}return s.every(Boolean)?'T':''}
+function mm(s,p){var w=win(s);if(w==='O')return 1;if(w==='X')return -1;if(w==='T')return 0;var best=p==='O'?-2:2;for(var i=0;i<9;i++)if(!s[i]){s[i]=p;var v=mm(s,p==='O'?'X':'O');s[i]='';if(p==='O'?v>best:v<best)best=v}return best}
+function ttt(){
+  var bd=Array(9).fill(''),over=false,st='Your turn! You are ❌, I am ⭕';
+  function ai(){var e=[],m,i;for(i=0;i<9;i++)if(!bd[i])e.push(i);
+    if(Math.random()<0.35){m=e[Math.floor(Math.random()*e.length)]}else{var bs=-2;e.forEach(function(i){bd[i]='O';var v=mm(bd,'X');bd[i]='';if(v>bs){bs=v;m=i}})}
+    bd[m]='O'}
+  function render(){
+    var h='<h2>Tic-Tac-Toe</h2><div class="grid g3">';
+    for(var i=0;i<9;i++)h+='<button class="cell" data-i="'+i+'">'+(bd[i]==='X'?'❌':bd[i]==='O'?'⭕':'')+'</button>';
+    h+='</div><p>'+st+'</p><button class="gb" data-g="ttt">Play again</button><button class="gb ghost" data-g="menu">Menu</button>';
+    setGame(h,function(d){
+      if(d.i===undefined||over)return;var i=+d.i;if(bd[i])return;
+      bd[i]='X';var w=win(bd);if(!w){ai();w=win(bd)}
+      if(w){over=true;
+        if(w==='X'){st='You won! 🎉 So proud of you, Queen!';chatNote('You beat me at Tic-Tac-Toe! 🏆 Proud of you, Preetha!')}
+        else if(w==='O'){st='I won this time 😜 Rematch?';chatNote('Hehe I won Tic-Tac-Toe 😜 Rematch anytime!')}
+        else st='A draw! We are equally smart 🤝'}
+      render()});
+  }
+  render();
+}
+function mem(){
+  var em=['🌻','🏍️','🏖️','🍛','🏆','⚽','🌞','💛'],deck=em.concat(em).sort(function(){return Math.random()-.5}),open=[],done={},moves=0,lock=false;
+  function render(msg){
+    var h='<h2>Memory Match</h2><div class="grid g4">';
+    deck.forEach(function(c,i){var show=done[i]||open.indexOf(i)>-1;h+='<button class="cell'+(done[i]?' ok':'')+'" data-i="'+i+'">'+(show?c:'❔')+'</button>'});
+    h+='</div><p>'+(msg||'Find the matching pairs! Moves: '+moves)+'</p><button class="gb" data-g="mem">New game</button><button class="gb ghost" data-g="menu">Menu</button>';
+    setGame(h,function(d){
+      if(d.i===undefined||lock)return;var i=+d.i;if(done[i]||open.indexOf(i)>-1)return;
+      open.push(i);
+      if(open.length===2){moves++;lock=true;render();
+        var a=open[0],c=open[1];
+        setTimeout(function(){if(deck[a]===deck[c]){done[a]=true;done[c]=true}open=[];lock=false;
+          if(Object.keys(done).length===16){render('You did it in '+moves+' moves! 🎉');chatNote('Memory Match done in '+moves+' moves! My brainy queen 🧠🌻')}else render()},700);
+      }else render();
+    });
+  }
+  render();
+}
+function rps(){
+  var s={w:0,l:0,d:0},em={r:'✊',p:'✋',s:'✌️'},last='';
+  function render(){
+    setGame('<h2>Rock Paper Scissors</h2><div class="grid g3"><button class="cell" data-r="r">✊</button><button class="cell" data-r="p">✋</button><button class="cell" data-r="s">✌️</button></div><p>'+(last||'Pick one!')+'</p><p>You '+s.w+' · Chotu '+s.l+' · Draws '+s.d+'</p><button class="gb ghost" data-g="menu">Menu</button>',function(d){
+      if(!d.r)return;var k=['r','p','s'],m=k[Math.floor(Math.random()*3)],y=d.r,res;
+      if(y===m){res='d';s.d++}else if((y==='r'&&m==='s')||(y==='p'&&m==='r')||(y==='s'&&m==='p')){res='w';s.w++}else{res='l';s.l++}
+      last='You '+em[y]+' vs me '+em[m]+' — '+(res==='w'?'you win! 🎉':res==='l'?'I win 😜':'draw!');render()});
+  }
+  render();
+}
+t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
+f.onsubmit=send;
+add('bot','🌻 Psst… Chotu is sleeping. Type or say “chotu” to wake me up.');
+</script>
+</body>
+</html>
