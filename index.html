@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Best Friend</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+<style>
+:root{--bg:#fff7e0;--card:#ffffff;--ink:#3b2a30;--mute:#8a6f78;--accent:#e0a000;--gold:#b8860b;--me:#e0a000;--meink:#fff;--line:#f3e1a8}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1a10;--card:#2c2417;--ink:#f8ecd0;--mute:#c4b080;--accent:#e0b23a;--gold:#e8c35a;--me:#b8861b;--line:#473b22}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{text-align:center;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:1.25rem;color:var(--gold);letter-spacing:.5px}
+header p{margin:2px 0 0;font-size:.85rem;color:var(--mute)}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;font-size:1rem}
+.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--me);color:var(--meink);align-self:flex-end;border-bottom-right-radius:4px}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:10px 14px;flex:1;min-width:0;outline:none;resize:none;height:44px;max-height:120px}
+button{font:inherit;border:0;border-radius:20px;background:var(--accent);color:#fff;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.5}
+.icon{background:transparent;border:1px solid var(--line);color:var(--ink);padding:0 12px;font-size:1.2rem}
+#spk{background:none;color:var(--mute);border:0;font-size:.8rem;padding:6px 0 0;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>👑 Your Best Friend 🌻</h1><p>A gentle place, made for you by someone who believes in you</p><button id="spk" type="button"></button></header>
+<div id="log" aria-live="polite"></div>
+<form id="f"><button id="mic" class="icon" type="button" title="Speak">🎤</button><textarea id="t" placeholder="Type or say “chotu” to wake me up 🌻" rows="1"></textarea><button id="b" type="submit">Send</button></form>
+<script>
+var log=document.getElementById('log'),t=document.getElementById('t'),b=document.getElementById('b'),f=document.getElementById('f');
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var history=[],notes=store('bf_notes')||'',busy=false,awake=false,count=0;
+try{history=JSON.parse(store('bf_hist')||'[]')}catch(e){history=[]}
+function add(who,text){var d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+async function api(payload){
+  var r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error('bad');
+  return (await r.json()).text;
+}
+async function updateNotes(){
+  try{var n=await api({mode:'notes',messages:history.slice(-12),notes:notes});notes=n.slice(0,1200);store('bf_notes',notes)}catch(e){}
+}
+async function send(e){
+  e.preventDefault();var v=t.value.trim();if(!v||busy)return;
+  add('me',v);t.value='';
+  if(!awake){
+    if(v.toLowerCase().indexOf('chotu')===-1){add('bot','Shhh, Chotu is sleeping 😴 Type “chotu” to wake me up 🌻');return}
+    awake=true;t.placeholder='Tell me what’s on your heart…';
+  }
+  history.push({role:'user',content:v});count++;
+  busy=true;b.disabled=true;var bub=add('bot','…');
+  try{
+    var text=await api({messages:history,notes:notes,first:history.length===1});
+    bub.textContent=text;say(text);history.push({role:'assistant',content:text});
+    store('bf_hist',JSON.stringify(history.slice(-40)));
+    if(count%4===0)updateNotes();
+  }catch(err){
+    bub.textContent='Sorry Preetha, en words ellam miss aayiduchu for a moment. Try again please 💗';history.pop();
+  }
+  busy=false;b.disabled=false;t.focus();
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('mic'),spk=document.getElementById('spk'),speak=store('bf_speak')==='1',rec=null,listening=false;
+function setSpk(){spk.textContent=speak?'🔊 Voice replies: on':'🔈 Voice replies: off'}
+setSpk();
+spk.onclick=function(){speak=!speak;store('bf_speak',speak?'1':'0');setSpk();if(!speak&&window.speechSynthesis)speechSynthesis.cancel()};
+function say(text){if(!speak||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,''));u.lang='en-IN';u.rate=0.95;speechSynthesis.speak(u)}
+if(!SR){mic.style.display='none'}else{
+  mic.onclick=function(){
+    if(listening){rec.stop();return}
+    rec=new SR();rec.lang='en-IN';rec.interimResults=false;
+    rec.onstart=function(){listening=true;mic.textContent='⏹️';t.placeholder='Listening…'};
+    rec.onend=function(){listening=false;mic.textContent='🎤';t.placeholder=awake?'Tell me what’s on your heart…':'Type or say “chotu” to wake me up 🌻'};
+    rec.onresult=function(e){t.value=e.results[0][0].transcript;f.requestSubmit()};
+    rec.onerror=function(){};
+    rec.start();
+  };
+}
+t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
+f.onsubmit=send;
+if(history.length){awake=true;t.placeholder='Tell me what’s on your heart…';history.slice(-6).forEach(function(m){add(m.role==='user'?'me':'bot',m.content)});add('bot','Welcome back, Preetha 🌻 I’m right here. Tell me everything.')}
+else{add('bot','🌻 Psst… Chotu is sleeping. Type “chotu” to wake me up.')}
+</script>
+</body>
+</html>
